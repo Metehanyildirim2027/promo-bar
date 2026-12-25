@@ -43,8 +43,7 @@
     function update() {
       const val = id => document.getElementById(id).value;
       document.getElementById('code').value =
-        `<script src="${base}" data-text="${esc(val('text'))}" data-end="${val('end')}" data-bg="${val('bg')}" data-color="${val('color')}" data-btn-text="${esc(val('btnText'))}" data-btn-url="${esc(val('btnUrl'))}"> data-paddle="true"
-    <\/script>`;
+        `<script src="${base}" data-text="${esc(val('text'))}" data-end="${val('end')}" data-bg="${val('bg')}" data-color="${val('color')}" data-btn-text="${esc(val('btnText'))}" data-btn-url="${esc(val('btnUrl'))}" data-paddle="true"><\/script>`;
     }
     ids.forEach(id => document.getElementById(id).addEventListener('input', update));
     update();
