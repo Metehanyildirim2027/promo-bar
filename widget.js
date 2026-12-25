@@ -29,6 +29,15 @@
   bar.append(msg);
   if (end) bar.append(timer);
   if (btnText && btnUrl) bar.append(btn);
+  if (s.dataset.paddle === "true") {
+  btn.removeAttribute("target");
+  btn.href = "#";
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    loadPaddleAndOpenCheckout();
+  });
+  }
+  
 
   if (!pro) {
     const badge = document.createElement("a");
@@ -60,3 +69,32 @@
     setInterval(tick, 1000);
   }
 })();
+const PADDLE_CONFIG = {
+  token:"live_7f6ada391fea7f133433adfef57",
+  priceId: "pri_01mampcfjq4bc7y5wkwg0sctk4"
+};
+
+let paddleInitialized = false;
+
+function loadPaddleAndOpenCheckout() {
+  const open = () => {
+    if (!paddleInitialized) {
+      window.Paddle.Initialize({ token: PADDLE_CONFIG.token });
+      paddleInitialized = true;
+    }
+    window.Paddle.Checkout.open({
+      items: [{ priceId: PADDLE_CONFIG.priceId, quantity: 1 }]
+    });
+  };
+
+  if (window.Paddle) {
+    open();
+    return;
+  }
+
+  const script = document.createElement("script");
+  script.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+  script.onload = open;
+  document.head.appendChild(script);
+}
+
