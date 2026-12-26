@@ -15,39 +15,7 @@
   </style>
 </head>
 <body>
-  <h2>Duyuru Çubuğu & Sayaç Oluştur</h2>
-  <label>Duyuru Metni</label>
-  <input id="text" value="Büyük İndirim Başladı! %30 Fırsat" />
-
-  <label>Bitiş Tarihi & Saati</label>
-  <input id="end" type="datetime-local" />
-
-  <div class="row">
-    <div><label>Arka Plan Rengi</label><input id="bg" type="color" value="#111827" /></div>
-    <div><label>Yazı Rengi</label><input id="color" type="color" value="#ffffff" /></div>
-  </div>
-
-  <div class="row">
-    <div><label>Buton Metni</label><input id="btnText" value="Fırsatı Gör" /></div>
-    <div><label>Buton Linki</label><input id="btnUrl" value="https://ornek.com" /></div>
-  </div>
-
-  <label>Sitenize Yapıştıracağınız Kod</label>
-  <textarea id="code" readonly></textarea>
-  <button onclick="navigator.clipboard.writeText(document.getElementById('code').value);this.textContent='Kopyalandı!';">Kodu Kopyala</button>
-
-  <script>
-    const ids = ['text','end','bg','color','btnText','btnUrl'];
-    const base = window.location.href.replace(/index\.html.*$/, '').replace(/\/$/, '') + '/widget.js';
-    const esc = v => v.replace(/"/g, '&quot;');
-    function update() {
-      const val = id => document.getElementById(id).value;
-      document.getElementById('code').value =
-        `<script src="${base}" data-text="${esc(val('text'))}" data-end="${val('end')}" data-bg="${val('bg')}" data-color="${val('color')}" data-btn-text="${esc(val('btnText'))}" data-btn-url="${esc(val('btnUrl'))}" data-paddle="true"><\/script>`;
-    }
-    ids.forEach(id => document.getElementById(id).addEventListener('input', update));
-    update();
-  </script>
+  
   <script src="https://metehanyildirim2027.github.io/promo-bar/widget.js" data-text="Büyük İndirim Başladı! %30 Fırsat" data-end="" data-bg="#111827" data-color="#ffffff" data-btn-text="Fırsatı Gör" data-btn-url="https://ornek.com" data-paddle="true"></script>
     <footer>
     <a href="./legal.html#terms">Terms</a>
