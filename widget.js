@@ -47,7 +47,8 @@
     badge.style.cssText = "font-size:11px;opacity:.75;color:inherit;text-decoration:underline;margin-left:6px;";
     bar.append(badge);
   }
-
+if (location.pathname.includes('/generator.html') || location.pathname === '/promo-bar/') return;
+  
   document.body.prepend(bar);
   document.body.style.paddingTop = (bar.offsetHeight) + "px";
 
