@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { createClient } from "redis";
 
 function verifyPaddleSignature(rawBody, signatureHeader, secret) {
   if (!signatureHeader || !secret) return false;
@@ -44,7 +45,10 @@ export default async function handler(req, res) {
     eventType === "subscription.updated" ||
     eventType === "subscription.canceled"
   ) {
-    // Buraya veritabanı/KV kaydı eklenecek (ör. customer_id ve status)
+    const redis = createClient({ url: process.env.REDIS_URL });
+    if (!redis.isOpen) await redis.connect();
+    await redis.set(`sub:${event.data?.customer_id}`, eventType);
+    
     console.log("Paddle event:", eventType, event.data?.id);
   }
 
